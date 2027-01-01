@@ -9,6 +9,24 @@
 
 **装上插件就自动装 Bun。** 界面只做一件事：告诉你现在跑的是哪个版本，有新版时一键升上去。
 
+## 截图
+
+手机端与网页端面板（中文）：
+
+![面板：已是最新](assets/screenshots/panel-zh.png)
+
+查到有新版时多出「升级到最新版」按钮：
+
+![面板：有新版可装](assets/screenshots/panel-upgrade-zh.png)
+
+输入框上方的常驻胶囊：
+
+![状态条胶囊](assets/screenshots/pill-zh.png)
+
+英文界面：
+
+![Panel (English)](assets/screenshots/panel-en.png)
+
 ## 界面
 
 **手机端（dsh-go 原生）**
@@ -60,6 +78,14 @@ dsh plugin --profile web add ./dsh-plugin-bun
 
 > 改了 `package.json` 里的清单会自动重读；改了 `lib/` 里的代码要在 App 的「引擎」页重启引擎才生效。
 
+## 卸载
+
+```sh
+dsh plugin --profile web remove dsh-plugin-bun
+```
+
+插件只负责装 Bun，**卸载插件不会删掉已经装好的 Bun**；要一并清掉就自己删 `~/.bun`。
+
 ## 说明
 
 - 插件跑在 App 自带的 Ubuntu（proot）环境里，「安装 Bun」装到那里（`~/.bun`）。
@@ -70,7 +96,7 @@ dsh plugin --profile web add ./dsh-plugin-bun
 ## 环境要求
 
 - DSH `>=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0`
-- dsh-go App 需带原生面板与桥接
+- dsh-go App `>= 2.3.3`（需带原生面板与桥接）
 
 ## 许可
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-bun",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Bun 运行时插件：装上即自动安装 Bun，界面只显示版本并在有新版时一键升级 / Bun runtime plugin: installs Bun automatically, shows only the version and upgrades with one tap when an update exists — for the dsh-go phone app and the DSH web / desktop client",
   "license": "MIT",
   "keywords": [
@@ -31,6 +31,7 @@
   },
   "dshGo": {
     "v": 1,
+    "minApp": "2.3.3",
     "title": {
       "zh": "Bun",
       "en": "Bun"
@@ -65,6 +66,8 @@
     "lib",
     "cordis.patch.yml",
     "icon-180.png",
+    "screenshots.json",
+    "assets",
     "README.md",
     "README.en.md",
     "LICENSE"

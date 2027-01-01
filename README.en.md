@@ -11,6 +11,24 @@ and the DSH web / desktop client.
 **Installing the plugin installs Bun for you.** The interface does exactly one thing: it shows
 which version is running and lets you move to the newest one when there is an update.
 
+## Screenshots
+
+The panel on the phone and on the web (Chinese):
+
+![Panel, up to date](assets/screenshots/panel-zh.png)
+
+Once a newer version is found, an "Upgrade to latest" button appears:
+
+![Panel, update available](assets/screenshots/panel-upgrade-zh.png)
+
+The permanent strip above the input box:
+
+![Composer strip](assets/screenshots/pill-zh.png)
+
+The English interface:
+
+![Panel (English)](assets/screenshots/panel-en.png)
+
 ## The interface
 
 **Phone (dsh-go native)**
@@ -71,6 +89,15 @@ It takes effect right away, no app restart. Do not delete the plugin directory â
 
 > Changes to the manifest in `package.json` are picked up automatically; changes to the code in `lib/` need an engine restart from the app's "Engine" page.
 
+## Uninstall
+
+```sh
+dsh plugin --profile web remove dsh-plugin-bun
+```
+
+The plugin only installs Bun â€” **uninstalling the plugin does not remove an already installed Bun**;
+delete `~/.bun` yourself if you want it gone.
+
 ## Notes
 
 - The plugin runs inside the app's bundled Ubuntu (proot) environment, so Bun lands there (`~/.bun`).
@@ -81,7 +108,7 @@ It takes effect right away, no app restart. Do not delete the plugin directory â
 ## Requirements
 
 - DSH `>=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0`
-- The dsh-go app must provide native panels and the bridge
+- dsh-go app `>= 2.3.3` (must provide native panels and the bridge)
 
 ## License
 
