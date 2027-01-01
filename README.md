@@ -1,6 +1,7 @@
 # Bun 运行时插件（dsh-go）
 
-> 安装：`dsh plugin --profile web add https://github.com/wdwy045131451/dsh-go-plugin-bun.git`（或先 clone 再 add 目录）
+> 安装：`dsh plugin --profile web add dsh-go-plugin-bun`（npm 包，无需构建授权）
+> 或：`dsh plugin --profile web add https://github.com/wdwy045131451/dsh-go-plugin-bun.git`
 
 在 dsh-go 手机 App 里检测、安装并使用 [Bun](https://github.com/oven-sh/bun) 运行时。
 
@@ -15,6 +16,14 @@
   - 常用命令（`bun run` / `bun install` / `bun test` / `bunx` / `bun build --compile` / `bun upgrade`）点一下即复制
 
 ## 安装
+
+从 npm 安装（推荐，免去 GitHub 拉取）：
+
+```sh
+dsh plugin --profile web add dsh-go-plugin-bun
+```
+
+从 GitHub 安装：
 
 ```sh
 git clone https://github.com/wdwy045131451/dsh-go-plugin-bun.git
