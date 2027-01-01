@@ -37,15 +37,16 @@ The English interface:
   installing or upgrading it shows the progress wording.
 - **Panel** (session → Plugins tab / All features / the "Plugins" pill above the input box): status,
   installed version, latest version, path, and the buttons — normally only "Check for updates"; the
-  "Upgrade to latest" button appears as soon as a newer version is found.
+  "Upgrade to latest" button appears as soon as a newer version is found; if the automatic install
+  did not succeed and Bun is still missing, an "Install Bun" button appears to retry it.
 
 **Web / desktop**
 
 - A small pill above the input box shows the Bun version; when an update exists it turns into
   "A newer Bun is available" and tapping it starts the upgrade.
 - A "Bun runtime" section in the session panel: the same status, versions, path and the same button rule.
-- The host exposes two authenticated routes: `GET /api/dsh-plugin-bun.state` and
-  `POST /api/dsh-plugin-bun.upgrade`.
+- The host exposes three authenticated routes: `GET /api/dsh-plugin-bun.state`,
+  `POST /api/dsh-plugin-bun.upgrade`, and `POST /api/dsh-plugin-bun.install` (the install retry).
 
 ## One implementation, two front ends
 
@@ -67,6 +68,8 @@ drift apart, and the UI follows the active interface language.
    background (`curl -fsSL https://bun.sh/install | bash`, the official PowerShell script on Windows),
    installing into `~/.bun`.
 2. While it runs, the strip shows "Installing Bun…"; once it finishes the version appears.
+   If the install did not succeed, the panel says Bun is not installed and offers "Install Bun"
+   instead of waiting for an install that will never finish.
 3. The latest version is looked up on the npm registry (a China mirror first, the official registry as
    fallback) and cached for an hour.
 
