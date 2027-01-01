@@ -1,0 +1,35 @@
+{
+  "name": "dsh-our-free-model-bun",
+  "version": "0.1.0",
+  "description": "dsh-go 手机原生插件：检测并安装 Bun 运行时，带状态条、面板与常用命令",
+  "license": "MIT",
+  "keywords": ["dsh", "dsh-go", "bun", "plugin"],
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "Bun", "en": "Bun" },
+    "icon": "terminal",
+    "contributes": {
+      "composer.strip": [
+        { "id": "bun-status", "icon": "terminal", "panel": "bun" }
+      ],
+      "panels": [
+        {
+          "id": "bun",
+          "title": { "zh": "Bun 运行时", "en": "Bun runtime" },
+          "icon": "terminal",
+          "placement": ["session.tab", "features", "chat.panel"]
+        }
+      ]
+    }
+  }
+}

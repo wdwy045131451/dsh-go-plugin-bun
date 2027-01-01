@@ -1,0 +1,4 @@
+# id: any unique id; name: must equal "name" in package.json.
+- insert:
+    - id: dsh-our-free-model-bun
+      name: dsh-our-free-model-bun
