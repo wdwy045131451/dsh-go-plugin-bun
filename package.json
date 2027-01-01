@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-plugin-bun",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "dsh-go 手机原生插件：检测并安装 Bun 运行时，带状态条、面板与常用命令",
   "license": "MIT",
   "keywords": [
