@@ -1,7 +1,7 @@
 {
   "name": "dsh-go-plugin-bun",
-  "version": "0.1.3",
-  "description": "dsh-go 手机原生插件：检测并安装 Bun 运行时，带状态条、面板与常用命令",
+  "version": "0.2.0",
+  "description": "Bun 运行时插件：检测并安装 Bun，带状态条、面板与常用命令；支持 dsh-go 手机原生界面与 DSH 网页 / 桌面端",
   "license": "MIT",
   "keywords": [
     "dsh",
@@ -12,9 +12,18 @@
   ],
   "type": "module",
   "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
     }
   },
   "engines": {
