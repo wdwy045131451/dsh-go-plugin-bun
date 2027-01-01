@@ -18,13 +18,14 @@ which version is running and lets you move to the newest one when there is an up
 - **Composer strip** — a permanent line above the input box showing the Bun version; while Bun is
   installing or upgrading it shows the progress wording.
 - **Panel** (session → Plugins tab / All features / the "Plugins" pill above the input box): status,
-  installed version, latest version, path, and two buttons — "Upgrade to latest" and "Check again".
+  installed version, latest version, path, and the buttons — normally only "Check for updates"; the
+  "Upgrade to latest" button appears as soon as a newer version is found.
 
 **Web / desktop**
 
 - A small pill above the input box shows the Bun version; when an update exists it turns into
   "A newer Bun is available" and tapping it starts the upgrade.
-- A "Bun runtime" section in the session panel: the same status, versions, path and two buttons.
+- A "Bun runtime" section in the session panel: the same status, versions, path and the same button rule.
 - The host exposes two authenticated routes: `GET /api/dsh-plugin-bun.state` and
   `POST /api/dsh-plugin-bun.upgrade`.
 
