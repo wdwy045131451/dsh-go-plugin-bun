@@ -5,18 +5,36 @@
 > Install: `dsh plugin --profile web add dsh-plugin-bun` (npm package, no build permission needed)
 > Or: `dsh plugin --profile web add https://github.com/wdwy045131451/dsh-plugin-bun.git`
 
-Detect, install and use the [Bun](https://github.com/oven-sh/bun) runtime inside the dsh-go phone app
+Use the [Bun](https://github.com/oven-sh/bun) runtime inside the dsh-go phone app
 and the DSH web / desktop client.
+
+**Installing the plugin installs Bun for you.** The interface does exactly one thing: it shows
+which version is running and lets you move to the newest one when there is an update.
+
+## The interface
+
+**Phone (dsh-go native)**
+
+- **Composer strip** — a permanent line above the input box showing the Bun version; while Bun is
+  installing or upgrading it shows the progress wording.
+- **Panel** (session → Plugins tab / All features / the "Plugins" pill above the input box): status,
+  installed version, latest version, path, and two buttons — "Upgrade to latest" and "Check again".
+
+**Web / desktop**
+
+- A small pill above the input box shows the Bun version; when an update exists it turns into
+  "A newer Bun is available" and tapping it starts the upgrade.
+- A "Bun runtime" section in the session panel: the same status, versions, path and two buttons.
+- The host exposes two authenticated routes: `GET /api/dsh-plugin-bun.state` and
+  `POST /api/dsh-plugin-bun.upgrade`.
 
 ## One implementation, two front ends
 
-The plugin is a single codebase that renders two ways:
-
 | File | Role |
 | --- | --- |
-| `lib/core.js` | Platform-independent detection and installation (Android Ubuntu, Linux, macOS, Windows). |
-| `lib/strings.js` | **The single source of truth for every word and command**: status wording, panel structure, the common commands, the Termux setup line and the assistant prompt. |
-| `lib/index.js` | Host half. Registers the two authenticated `/api` routes for the web / desktop client and provides the phone-native strip and panel. |
+| `lib/core.js` | Platform-independent detection / installation / upgrade logic (Android Ubuntu, Linux, macOS, Windows). |
+| `lib/strings.js` | **The single source of truth for every word**: status wording, buttons, panel structure, notes. |
+| `lib/index.js` | Host half. Installs Bun automatically on load, registers the two authenticated `/api` routes for the web / desktop client and provides the phone-native strip and panel. |
 | `lib/client.js` | Browser half. A hand-written classic script — no build step — that renders the composer pill and the session-panel section. |
 
 The phone half imports `lib/strings.js` directly. The browser half cannot import host files, so the host
@@ -24,23 +42,14 @@ sends the very same content down with every status response (`hostPayload()`): t
 language bundles, and the panel model. Both front ends therefore read the same strings — they cannot
 drift apart, and the UI follows the active interface language.
 
-## The interface
+## How Bun gets installed
 
-**Phone (dsh-go native)**
-
-- **Composer strip** — a permanent line above the input box showing the Bun version; when Bun is missing it says "not installed".
-- **Panel** (session → Plugins tab / All features / the "Plugins" pill above the input box):
-  - status, version, target platform, executable path
-  - one tap installs Bun in the background (the panel refreshes when it finishes)
-  - one tap copies the Termux install command
-  - one tap hands the install job to the assistant
-  - common commands (`bun run` / `bun install` / `bun test` / `bunx` / `bun build --compile` / `bun upgrade`), tap to copy
-
-**Web / desktop**
-
-- A small pill above the input box shows the Bun version; when Bun is missing, tapping it starts the install in the background.
-- A "Bun runtime" section in the session panel: status, version, platform, path, Install / Refresh buttons and the common commands.
-- The host exposes two authenticated routes: `GET /api/dsh-plugin-bun.state` and `POST /api/dsh-plugin-bun.install`.
+1. When the plugin loads it detects Bun; if it is missing, the official install script runs in the
+   background (`curl -fsSL https://bun.sh/install | bash`, the official PowerShell script on Windows),
+   installing into `~/.bun`.
+2. While it runs, the strip shows "Installing Bun…"; once it finishes the version appears.
+3. The latest version is looked up on the npm registry (a China mirror first, the official registry as
+   fallback) and cached for an hour.
 
 ## Install
 
@@ -63,10 +72,9 @@ It takes effect right away, no app restart. Do not delete the plugin directory �
 
 ## Notes
 
-- The plugin runs inside the app's bundled Ubuntu (proot) environment, so "Install Bun" puts Bun there (`~/.bun`).
-- Termux's `bun` package and this plugin come from the same upstream. To use Bun inside Termux itself, use the panel's "Copy Termux command".
+- The plugin runs inside the app's bundled Ubuntu (proot) environment, so Bun lands there (`~/.bun`).
 - The target triple follows the official install script: linux-aarch64 / linux-x64 / darwin-* / windows-*.
-- The web / desktop client (Linux / macOS / Windows) runs the same logic: Windows uses the official `irm bun.sh/install.ps1|iex` script, every other platform uses `curl -fsSL https://bun.sh/install | bash`.
+- The web / desktop client (Linux / macOS / Windows) runs the same logic.
 - The client half is hand-written and needs no build; `package.json` declares the entry via `dsh.client`, and `exports["./client"]` points at `lib/client.js`.
 
 ## Requirements

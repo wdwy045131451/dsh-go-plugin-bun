@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-bun",
-  "version": "0.4.0",
-  "description": "Bun 运行时插件：检测并安装 Bun，带状态条、面板与常用命令；手机原生与 DSH 网页 / 桌面端共用一份实现与文案",
+  "version": "0.5.0",
+  "description": "Bun 运行时插件：装上即自动安装 Bun，界面只显示版本并在有新版时一键升级；手机原生与 DSH 网页 / 桌面端共用一份实现与文案",
   "license": "MIT",
   "keywords": [
     "dsh",
