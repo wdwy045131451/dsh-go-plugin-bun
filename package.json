@@ -1,9 +1,15 @@
 {
-  "name": "dsh-our-free-model-bun",
+  "name": "dsh-go-plugin-bun",
   "version": "0.1.0",
   "description": "dsh-go 手机原生插件：检测并安装 Bun 运行时，带状态条、面板与常用命令",
   "license": "MIT",
-  "keywords": ["dsh", "dsh-go", "bun", "plugin"],
+  "keywords": [
+    "dsh",
+    "dsh-go",
+    "bun",
+    "runtime",
+    "plugin"
+  ],
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
@@ -16,20 +22,50 @@
   },
   "dshGo": {
     "v": 1,
-    "title": { "zh": "Bun", "en": "Bun" },
+    "title": {
+      "zh": "Bun",
+      "en": "Bun"
+    },
     "icon": "terminal",
     "contributes": {
       "composer.strip": [
-        { "id": "bun-status", "icon": "terminal", "panel": "bun" }
+        {
+          "id": "bun-status",
+          "icon": "terminal",
+          "panel": "bun"
+        }
       ],
       "panels": [
         {
           "id": "bun",
-          "title": { "zh": "Bun 运行时", "en": "Bun runtime" },
+          "title": {
+            "zh": "Bun 运行时",
+            "en": "Bun runtime"
+          },
           "icon": "terminal",
-          "placement": ["session.tab", "features", "chat.panel"]
+          "placement": [
+            "session.tab",
+            "features",
+            "chat.panel"
+          ]
         }
       ]
     }
-  }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "icon-180.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wdwy045131451/dsh-go-plugin-bun.git"
+  },
+  "homepage": "https://github.com/wdwy045131451/dsh-go-plugin-bun",
+  "bugs": {
+    "url": "https://github.com/wdwy045131451/dsh-go-plugin-bun/issues"
+  },
+  "author": "wdwy045131451 <wdwy045131451@gmail.com>"
 }
