@@ -1,5 +1,7 @@
 # Bun 运行时插件（dsh-go）
 
+> 安装：`dsh plugin --profile web add https://github.com/wdwy045131451/dsh-go-plugin-bun.git`（或先 clone 再 add 目录）
+
 在 dsh-go 手机 App 里检测、安装并使用 [Bun](https://github.com/oven-sh/bun) 运行时。
 
 ## 功能
@@ -15,8 +17,8 @@
 ## 安装
 
 ```sh
-git clone https://github.com/<你的用户名>/<仓库名>.git
-dsh plugin --profile web add ./<仓库名>
+git clone https://github.com/wdwy045131451/dsh-go-plugin-bun.git
+dsh plugin --profile web add ./dsh-go-plugin-bun
 ```
 
 装完即生效，不用重启 App。插件目录不能删（profile 里装的是指向它的链接）。
