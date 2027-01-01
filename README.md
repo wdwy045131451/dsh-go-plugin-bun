@@ -2,8 +2,8 @@
 
 [English](README.en.md) · 中文
 
-> 安装：`dsh plugin --profile web add dsh-go-plugin-bun`（npm 包，无需构建授权）
-> 或：`dsh plugin --profile web add https://github.com/wdwy045131451/dsh-go-plugin-bun.git`
+> 安装：`dsh plugin --profile web add dsh-plugin-bun`（npm 包，无需构建授权）
+> 或：`dsh plugin --profile web add https://github.com/wdwy045131451/dsh-plugin-bun.git`
 
 在 dsh-go 手机 App 与 DSH 网页 / 桌面端里检测、安装并使用 [Bun](https://github.com/oven-sh/bun) 运行时。
 
@@ -36,21 +36,21 @@
 
 - 输入框上方的小胶囊：显示 Bun 版本；没装时点一下就在后台开始安装。
 - 会话面板里的「Bun 运行时」分区：状态、版本、平台、路径、安装 / 刷新按钮与常用命令。
-- 宿主提供两条鉴权路由：`GET /api/dsh-go-plugin-bun.state`、`POST /api/dsh-go-plugin-bun.install`。
+- 宿主提供两条鉴权路由：`GET /api/dsh-plugin-bun.state`、`POST /api/dsh-plugin-bun.install`。
 
 ## 安装
 
 从 npm 安装（推荐，免去 GitHub 拉取）：
 
 ```sh
-dsh plugin --profile web add dsh-go-plugin-bun
+dsh plugin --profile web add dsh-plugin-bun
 ```
 
 从 GitHub 安装：
 
 ```sh
-git clone https://github.com/wdwy045131451/dsh-go-plugin-bun.git
-dsh plugin --profile web add ./dsh-go-plugin-bun
+git clone https://github.com/wdwy045131451/dsh-plugin-bun.git
+dsh plugin --profile web add ./dsh-plugin-bun
 ```
 
 装完即生效，不用重启 App。插件目录不能删（profile 里装的是指向它的链接）。

@@ -1,6 +1,6 @@
 {
-  "name": "dsh-go-plugin-bun",
-  "version": "0.3.0",
+  "name": "dsh-plugin-bun",
+  "version": "0.4.0",
   "description": "Bun 运行时插件：检测并安装 Bun，带状态条、面板与常用命令；手机原生与 DSH 网页 / 桌面端共用一份实现与文案",
   "license": "MIT",
   "keywords": [
@@ -71,11 +71,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wdwy045131451/dsh-go-plugin-bun.git"
+    "url": "git+https://github.com/wdwy045131451/dsh-plugin-bun.git"
   },
-  "homepage": "https://github.com/wdwy045131451/dsh-go-plugin-bun",
+  "homepage": "https://github.com/wdwy045131451/dsh-plugin-bun",
   "bugs": {
-    "url": "https://github.com/wdwy045131451/dsh-go-plugin-bun/issues"
+    "url": "https://github.com/wdwy045131451/dsh-plugin-bun/issues"
   },
   "author": "wdwy045131451 <wdwy045131451@gmail.com>"
 }

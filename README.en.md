@@ -2,8 +2,8 @@
 
 [中文说明](README.md) · English
 
-> Install: `dsh plugin --profile web add dsh-go-plugin-bun` (npm package, no build permission needed)
-> Or: `dsh plugin --profile web add https://github.com/wdwy045131451/dsh-go-plugin-bun.git`
+> Install: `dsh plugin --profile web add dsh-plugin-bun` (npm package, no build permission needed)
+> Or: `dsh plugin --profile web add https://github.com/wdwy045131451/dsh-plugin-bun.git`
 
 Detect, install and use the [Bun](https://github.com/oven-sh/bun) runtime inside the dsh-go phone app
 and the DSH web / desktop client.
@@ -40,21 +40,21 @@ drift apart, and the UI follows the active interface language.
 
 - A small pill above the input box shows the Bun version; when Bun is missing, tapping it starts the install in the background.
 - A "Bun runtime" section in the session panel: status, version, platform, path, Install / Refresh buttons and the common commands.
-- The host exposes two authenticated routes: `GET /api/dsh-go-plugin-bun.state` and `POST /api/dsh-go-plugin-bun.install`.
+- The host exposes two authenticated routes: `GET /api/dsh-plugin-bun.state` and `POST /api/dsh-plugin-bun.install`.
 
 ## Install
 
 From npm (recommended — no GitHub fetch):
 
 ```sh
-dsh plugin --profile web add dsh-go-plugin-bun
+dsh plugin --profile web add dsh-plugin-bun
 ```
 
 From GitHub:
 
 ```sh
-git clone https://github.com/wdwy045131451/dsh-go-plugin-bun.git
-dsh plugin --profile web add ./dsh-go-plugin-bun
+git clone https://github.com/wdwy045131451/dsh-plugin-bun.git
+dsh plugin --profile web add ./dsh-plugin-bun
 ```
 
 It takes effect right away, no app restart. Do not delete the plugin directory — the profile keeps a link to it.
