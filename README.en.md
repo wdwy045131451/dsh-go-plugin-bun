@@ -56,7 +56,7 @@ The English interface:
 | --- | --- |
 | `lib/core.js` | Platform-independent detection / installation / upgrade logic (Android Ubuntu, Linux, macOS, Windows). |
 | `lib/strings.js` | **The single source of truth for every word**: status wording, buttons, panel structure, notes. |
-| `lib/index.js` | Host half. Installs Bun automatically on load, registers the two authenticated `/api` routes for the web / desktop client and provides the phone-native strip and panel. |
+| `lib/index.js` | Host half. Installs Bun automatically on load, registers the three authenticated `/api` routes for the web / desktop client and provides the phone-native strip and panel. |
 | `lib/client.js` | Browser half. A hand-written classic script — no build step — that renders the composer pill and the session-panel section. |
 
 The phone half imports `lib/strings.js` directly. The browser half cannot import host files, so the host
