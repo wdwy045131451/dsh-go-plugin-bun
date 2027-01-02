@@ -37,6 +37,7 @@
 **网页 / 桌面端**
 
 - 输入框上方的小胶囊：显示 Bun 版本；有新版时变成「有新版 Bun 可安装」，点一下开始升级。
+- 安装 / 升级在后台进行时，胶囊也显示进度文案（与手机端一致）。
 - 会话面板里的「Bun 运行时」分区：同样的状态、版本、路径与同样的按钮规则。
 - 宿主提供三条鉴权路由：`GET /api/dsh-plugin-bun.state`、`POST /api/dsh-plugin-bun.upgrade`、`POST /api/dsh-plugin-bun.install`（未安装时的重试安装）。
 

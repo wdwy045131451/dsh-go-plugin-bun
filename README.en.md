@@ -44,6 +44,8 @@ The English interface:
 
 - A small pill above the input box shows the Bun version; when an update exists it turns into
   "A newer Bun is available" and tapping it starts the upgrade.
+- While an install or upgrade runs in the background the pill shows the progress wording too,
+  matching the phone side.
 - A "Bun runtime" section in the session panel: the same status, versions, path and the same button rule.
 - The host exposes three authenticated routes: `GET /api/dsh-plugin-bun.state`,
   `POST /api/dsh-plugin-bun.upgrade`, and `POST /api/dsh-plugin-bun.install` (the install retry).
